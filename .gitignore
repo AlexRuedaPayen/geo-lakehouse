@@ -1,0 +1,59 @@
+# Virtual environment
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets
+.env
+
+# Generated data
+data/synthetic/
+data/bronze/
+data/silver/
+data/gold/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated datasets
+data/synthetic/
+data/bronze/
+data/silver/
+data/gold/
+
+# Machine learning
+artifacts/
+*.joblib
+*.pkl
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/

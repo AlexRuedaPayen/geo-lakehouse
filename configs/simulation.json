@@ -1,0 +1,12 @@
+{
+    "seed": 42,
+    "country": "Luxembourg",
+    "timezone": "Europe/Luxembourg",
+    "population_size": 100,
+    "start_date": "2026-09-01",
+    "simulation_days": 7,
+    "event_interval_minutes": 5,
+    "location_accuracy_m": 800,
+    "missing_event_probability": 0.05,
+    "duplicate_event_probability": 0.01
+}
