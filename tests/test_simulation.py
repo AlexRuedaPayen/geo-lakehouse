@@ -82,3 +82,109 @@ def test_tower_dispersion():
     )
 
     assert np.all(distances <= 2001)
+
+
+from src.simulation.population import generate_population
+from src.simulation.trajectories import generate_trips
+
+
+def test_population_size():
+    population = generate_population(size=100)
+    assert len(population) == 100
+
+
+def test_unique_device_ids():
+    population = generate_population()
+    assert population["device_id"].is_unique
+
+
+def test_population_reproducibility():
+    pd.testing.assert_frame_equal(
+        generate_population(seed=42),
+        generate_population(seed=42),
+    )
+
+
+def test_valid_home_zones():
+    population = generate_population()
+    valid_zones = set(get_zones()["zone_id"])
+
+    assert set(population["home_zone_id"]).issubset(
+        valid_zones
+    )
+
+
+def test_trip_duration():
+    trips = generate_trips(generate_population())
+
+    assert (trips["duration_min"] > 0).all()
+    assert (trips["end_time"] > trips["start_time"]).all()
+
+
+def test_trip_distance():
+    trips = generate_trips(generate_population())
+
+    assert (trips["distance_km"] > 0).all()
+
+
+def test_trip_labels():
+    trips = generate_trips(generate_population())
+
+    valid_labels = {
+        "commute",
+        "shopping",
+        "leisure",
+        "other",
+    }
+
+    assert set(trips["trip_type"]).issubset(valid_labels)
+
+
+def test_no_overlapping_trips():
+    trips = generate_trips(generate_population())
+
+    trips = trips.sort_values(
+        ["device_id", "start_time"]
+    )
+
+    previous_end = trips.groupby(
+        "device_id"
+    )["end_time"].shift()
+
+    valid = (
+        previous_end.isna()
+        | (trips["start_time"] >= previous_end)
+    )
+
+    assert valid.all()
+
+
+def test_trip_continuity():
+    trips = generate_trips(generate_population())
+
+    trips = trips.sort_values(
+        ["device_id", "start_time"]
+    )
+
+    previous_destination = trips.groupby(
+        "device_id"
+    )["destination_zone_id"].shift()
+
+    valid = (
+        previous_destination.isna()
+        | (
+            trips["origin_zone_id"]
+            == previous_destination
+        )
+    )
+
+    assert valid.all()
+
+
+def test_trip_reproducibility():
+    population = generate_population()
+
+    pd.testing.assert_frame_equal(
+        generate_trips(population, seed=43),
+        generate_trips(population, seed=43),
+    )

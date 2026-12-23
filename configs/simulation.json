@@ -1,3 +1,4 @@
+
 {
     "seed": 42,
     "country": "Luxembourg",
@@ -8,5 +9,13 @@
     "event_interval_minutes": 5,
     "location_accuracy_m": 800,
     "missing_event_probability": 0.05,
-    "duplicate_event_probability": 0.01
+    "duplicate_event_probability": 0.01,
+    "towers_per_zone": 10,
+    "tower_dispersion_radius_m": 2000,
+    "employment_probability": 0.75,
+    "mobility_profiles": {
+        "low": 0.2,
+        "medium": 0.6,
+        "high": 0.2
+    }
 }
