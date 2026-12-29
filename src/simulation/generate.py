@@ -6,7 +6,7 @@ from src.simulation.geography import get_zones
 from src.simulation.cell_towers import generate_cell_towers
 from src.simulation.population import generate_population
 from src.simulation.trajectories import generate_trips
-
+from src.simulation.telecom_events import generate_telecom_events
 
 def main():
 
@@ -49,11 +49,31 @@ def main():
         timezone=config["timezone"],
     )
 
+
+    events = generate_telecom_events(
+        population=population,
+        trips=trips,
+        towers=towers,
+        start_date=config["start_date"],
+        days=config["simulation_days"],
+        interval_minutes=config["event_interval_minutes"],
+        accuracy_m=config["location_accuracy_m"],
+        missing_probability=config[
+            "missing_event_probability"
+        ],
+        duplicate_probability=config[
+            "duplicate_event_probability"
+        ],
+        timezone=config["timezone"],
+        seed=config["seed"] + 3,
+    )
+
     datasets = {
         reference_dir / "mobility_zones.parquet": zones,
         reference_dir / "cell_towers.parquet": towers,
         synthetic_dir / "population.parquet": population,
         synthetic_dir / "ground_truth_trips.parquet": trips,
+        synthetic_dir / "telecom_events.parquet": events,
     }
 
     for path, dataframe in datasets.items():
