@@ -1,0 +1,37 @@
+
+FROM python:3.11-slim-bookworm
+
+# Install Java 17
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        openjdk-17-jre-headless \
+        procps && \
+    rm -rf /var/lib/apt/lists/*
+
+# Environment configuration
+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+ENV PYSPARK_PYTHON=python3
+ENV PYSPARK_DRIVER_PYTHON=python3
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+WORKDIR /app
+
+# Install Spark and data processing dependencies
+RUN pip install --no-cache-dir \
+    pyspark==4.0.1 \
+    pandas \
+    numpy \
+    pyarrow \
+    pytest \
+    httpx
+
+# Copy project files
+COPY src/ ./src/
+COPY configs/ ./configs/
+COPY scripts/ ./scripts/
+COPY tests/ ./tests/
+
+EXPOSE 4040
+
+CMD ["python", "--version"]

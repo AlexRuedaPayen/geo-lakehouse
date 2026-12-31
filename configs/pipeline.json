@@ -1,0 +1,26 @@
+
+{
+    "api": {
+        "base_url": "http://127.0.0.1:8000",
+        "page_size": 10000,
+        "timeout_seconds": 30,
+        "max_retries": 3,
+        "retry_backoff_seconds": 2
+    },
+    "spark": {
+        "app_name": "GeoLakehouse",
+        "master": "local[2]",
+        "driver_memory": "1g",
+        "shuffle_partitions": 4,
+        "timezone": "UTC"
+    },
+    "storage": {
+        "bronze_path": "data/bronze",
+        "silver_path": "data/silver",
+        "gold_path": "data/gold"
+    },
+    "quality": {
+        "max_accuracy_m": 800,
+        "max_missing_ratio": 0.10
+    }
+}
